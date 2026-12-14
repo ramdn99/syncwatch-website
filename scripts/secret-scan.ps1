@@ -108,10 +108,10 @@ $rules = [ordered]@{
     'E-mail address'      = '(?i)\b[a-z0-9._%+-]+@(?!instapay\b)[a-z0-9-]+\.[a-z]{2,}\b'
 }
 $textExt = '\.(html|css|js|mjs|json|txt|md|svg|ps1|xml|yml|yaml)$'
-$files = switch ($Mode) {
+$files = @(switch ($Mode) {
     'Staged' { @(git -C $repo diff --cached --name-only --diff-filter=ACMR) }
     default { @(git -C $repo ls-files --cached --others --exclude-standard) }
-}
+})
 $ruleHits = [System.Collections.Generic.List[string]]::new()
 foreach ($f in $files) {
     if ($f -notmatch $textExt -or $f -like 'scripts/secret-scan.ps1' -or $f -like 'assets/licences/*') { continue }
