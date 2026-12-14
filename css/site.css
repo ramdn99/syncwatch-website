@@ -295,11 +295,19 @@ code,
 .hero {
   padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
 }
-.hero-grid {
+/* Headline across the full width; under it one row: the lede, and the download block when the
+   page has one. Pages without a right-hand block stay a single column. */
+.hero-row {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   gap: var(--gap);
-  align-items: end;
+  align-items: start;
+  margin-top: 1.75rem;
+}
+.hero-row .lede {
+  margin-bottom: 0;
+  margin-top: 0;
+  max-width: none;
 }
 .hero .kicker {
   font-family: var(--font-brand);
@@ -312,7 +320,7 @@ code,
   font-weight: 500;
 }
 .hero h1 {
-  max-width: 14ch;
+  max-width: 19ch;
 }
 .lede {
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
@@ -341,9 +349,11 @@ code,
 }
 
 @media (max-width: 60rem) {
-  .hero-grid {
+  .hero h1 {
+    max-width: 14ch;
+  }
+  .hero-row {
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
   }
   .hero-cta {
     border-left: 0;
