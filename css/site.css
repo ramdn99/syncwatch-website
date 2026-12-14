@@ -771,11 +771,6 @@ code,
     grid-column: span 6;
   }
 }
-.credit {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
 
 /* ---------- Limitations ---------- */
 
