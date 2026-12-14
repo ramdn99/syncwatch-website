@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncWatch: watch a video together, in sync, each from your own copy</title>
+  <meta name="description" content="SyncWatch is a free Windows 11 app that keeps play, pause, seek, speed and tracks in sync for friends on other computers. Everyone plays their own file or torrent; the video is never sent to anyone. GPL-3.0.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SyncWatch 0.1.0 for Windows 11">
+  <meta property="og:description" content="Watch a video together with friends on other computers, in sync. Peer to peer, no SyncWatch server, free and open source.">
+  <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/icon-small.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-256.png">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="SyncWatch, home">
+        <img src="assets/icon.svg" alt="" width="26" height="26">
+        SyncWatch
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a class="nav-download" href="#download">Download</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="https://github.com/ramdn99/syncwatch">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="kicker"><b>Version 0.1.0</b> · for Windows 11 · free software (GPL-3.0)</p>
+            <h1 id="hero-title">Watch together, each from your own copy.</h1>
+            <p class="lede">SyncWatch keeps a video in sync for friends on other computers: <strong>play, pause, seek, speed, audio and subtitles</strong>. Everyone plays their own file or torrent. The video itself is never sent to anyone, and there is no SyncWatch server.</p>
+          </div>
+          <div class="hero-cta">
+            <a class="btn" href="https://github.com/ramdn99/syncwatch/releases/latest">
+              <span class="pulse" aria-hidden="true">
+                <svg viewBox="0 0 1080 1080"><g fill="none" stroke="#141414"><circle cx="540" cy="540" r="450" stroke-width="80"/><circle cx="540" cy="540" r="320" stroke-width="60"/></g><circle cx="540" cy="540" r="190" fill="#141414"/></svg>
+              </span>
+              <span>Download 0.1.0<small>Windows 11 x64 · MSI · 59 MB</small></span>
+            </a>
+            <p class="meta">Needs your own free <a href="https://www.metered.ca">Metered</a> account for the relay. <a href="#download">Install notes and SHA-256</a></p>
+          </div>
+        </div>
+
+        <figure class="shot hero-shot">
+          <div class="frame">
+            <picture>
+              <source type="image/avif" srcset="assets/shots/01-room-800.avif 800w, assets/shots/01-room-1600.avif 1600w" sizes="(min-width: 88rem) 82rem, 100vw">
+              <source type="image/webp" srcset="assets/shots/01-room-800.webp 800w, assets/shots/01-room-1600.webp 1600w" sizes="(min-width: 88rem) 82rem, 100vw">
+              <img src="assets/shots/01-room-1600.png" width="1600" height="1000" alt="A SyncWatch room while the film plays: the chat on the left, the video in the middle, the members list and the host controls on the right." fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <figcaption><b>Fig. 1</b> Karim hosts, Mona is a co-host, Salma is a member. Each window plays its own copy of the film.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="rail"><span>01</span>Features</p>
+        <div>
+          <div class="section-head">
+            <h2 id="features-title">What it does in 0.1.0</h2>
+            <p>The first public release. Everything below is in the installer you can download today, and the numbers come from our own lab runs.</p>
+          </div>
+
+          <article class="feature" aria-labelledby="f-sync">
+            <div class="feature-text">
+              <h3 id="f-sync">Play, pause, seek and speed, in sync</h3>
+              <p>Every control in a room is a request to the host. The host checks it and sends one command, and every window applies it, the one that asked included. Small drift is corrected by nudging the playback speed, large drift by a seek.</p>
+              <p>Who may play, seek, change speed or change the source is up to the host.</p>
+            </div>
+            <div class="detail" role="group" aria-label="Measured sync numbers">
+              <dl>
+                <dt>Position difference while playing, worst</dt><dd>30–84 ms</dd>
+                <dt>Host pauses, the member's player follows</dt><dd>15–117 ms</dd>
+                <dt>Host seeks, the member's player follows</dt><dd>37–106 ms</dd>
+                <dt>Drift under 0.15 s</dt><dd>left alone</dd>
+                <dt>Drift from 0.15 to 2 s</dt><dd>speed 0.97–1.03×</dd>
+                <dt>Drift over 2 s</dt><dd>seek</dd>
+              </dl>
+              <span class="source">Two and three windows on one PC, direct link, real player (ADR 0007). Not yet measured between PCs on different networks.</span>
+            </div>
+          </article>
+
+          <article class="feature flip" aria-labelledby="f-chat">
+            <div class="feature-text">
+              <h3 id="f-chat">Chat with timestamps you can click</h3>
+              <p>The host stamps each message with where the video is. Click the stamp and the room jumps there, two seconds early so you catch the start. That needs the seek permission.</p>
+              <p>There is also a spoiler guard, a “Near now” filter and markers on the seek bar. Chat lives in memory only; <strong>Export this room's chat</strong> is the one way to keep it.</p>
+              <div class="detail" role="group" aria-label="Example chat lines">
+                <p class="chat-line"><span class="who c2">Mona</span> <span class="chip">12:06</span> <span>this shot, wow</span></p>
+                <p class="chat-line"><span class="who c3">Salma</span> <span class="chip">14:31</span> <span>go back, I missed what she said</span></p>
+              </div>
+            </div>
+            <figure class="shot">
+              <div class="frame">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/02-chat-800.avif 800w, assets/shots/02-chat-1600.avif 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/02-chat-800.webp 800w, assets/shots/02-chat-1600.webp 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <img src="assets/shots/02-chat-1600.png" width="1600" height="1000" alt="The chat panel: each message shows a video timestamp chip, and a marker on the seek bar shows where one was sent." loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption><b>Fig. 2</b> Timestamps in the chat and their marker on the seek bar.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" aria-labelledby="f-host">
+            <div class="feature-text">
+              <h3 id="f-host">Host controls</h3>
+              <p>Pick who controls playback for the whole room (<strong>Everyone</strong> or <strong>Only me</strong>), or set it for one person under <strong>Permissions…</strong> in their menu. The same menu has <strong>Mute in chat</strong>, <strong>Kick</strong> and <strong>Ban for this session</strong>.</p>
+              <p>Lock the room so nobody new can join, pick a room size, and add a password if you like. Before anyone is let in, you both compare four words, by voice if you can.</p>
+              <div class="detail" role="group" aria-label="Host control details">
+                <dl>
+                  <dt>Permissions per member</dt><dd>play and pause, seek, speed, source</dd>
+                  <dt>Room size, host included</dt><dd>2, 4, 8, 12 or 16</dd>
+                  <dt>Wrong password tries</dt><dd>6, then blocked 10 min</dd>
+                </dl>
+              </div>
+            </div>
+            <figure class="shot">
+              <div class="frame">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/03-member-menu-800.avif 800w, assets/shots/03-member-menu-1600.avif 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/03-member-menu-800.webp 800w, assets/shots/03-member-menu-1600.webp 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <img src="assets/shots/03-member-menu-1600.png" width="1600" height="1000" alt="The member menu open on Salma, with Make host, Permissions, Mute in chat, Kick and Ban for this session; Karim has the Main host badge and Mona the Host badge." loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption><b>Fig. 3</b> A member's menu, and the <i>Main host</i> and <i>Host</i> badges.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature flip" aria-labelledby="f-handover">
+            <div class="feature-text">
+              <h3 id="f-handover">The host can leave; the room stays</h3>
+              <p>Close SyncWatch while hosting and it asks what to do. Hand the room over and the next host takes over at once. Everyone keeps watching.</p>
+              <p>If the host crashes or loses the connection, the next in line takes over after <strong>8 seconds</strong> of silence (4 to 60 in Settings). Playback keeps going on every computer in the meantime. Co-hosts come first in the line, then whoever has been in the room longest.</p>
+              <div class="detail dialog-quote" role="group" aria-label="The dialog, word for word">
+                <p class="q-title">You are hosting a room with 2 members</p>
+                <p class="q-body">Closing SyncWatch ends your part in the room. Hand it over so everyone can keep watching.</p>
+                <p class="q-actions"><span class="primary">Hand over to Mona and quit</span><span>End room for everyone</span><span>Cancel</span></p>
+              </div>
+              <div class="detail" role="group" aria-label="Measured hand-over times">
+                <dl>
+                  <dt>Hand-over on quit, three windows</dt><dd>about 0.25 s</dd>
+                  <dt>Host killed, next host in charge</dt><dd>8.03 s</dd>
+                  <dt>Position difference afterwards, worst</dt><dd>65 ms</dd>
+                </dl>
+                <span class="source">Three real windows on one PC over invites (ADR 0017).</span>
+              </div>
+            </div>
+            <figure class="shot">
+              <div class="frame">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/04-handover-800.avif 800w, assets/shots/04-handover-1600.avif 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/04-handover-800.webp 800w, assets/shots/04-handover-1600.webp 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <img src="assets/shots/04-handover-1600.png" width="1600" height="1000" alt="The dialog shown when the host closes SyncWatch: Hand over to Mona and quit, End room for everyone, or Cancel." loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption><b>Fig. 4</b> What Karim sees when he closes the window.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" aria-labelledby="f-tracks">
+            <div class="feature-text">
+              <h3 id="f-tracks">Shared audio and subtitle tracks</h3>
+              <p>The host picks the audio and subtitle track and everyone switches with them, without a seek. The host can also add a subtitle or audio file of their own. SyncWatch sends it to everyone, and it shows up in their track list.</p>
+              <p>Text subtitles are converted to UTF-8 on the way, so an old Windows-1252 SRT still shows the right accents.</p>
+              <div class="detail" role="group" aria-label="Track details">
+                <dl>
+                  <dt>Added subtitle file, largest by default</dt><dd>20 MB</dd>
+                  <dt>Added audio file, largest by default</dt><dd>1 GB</dd>
+                  <dt>Host picks the new subtitle, member follows</dt><dd>95–175 ms</dd>
+                </dl>
+              </div>
+            </div>
+            <figure class="shot">
+              <div class="frame">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/06-tracks-800.avif 800w, assets/shots/06-tracks-1600.avif 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/06-tracks-800.webp 800w, assets/shots/06-tracks-1600.webp 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <img src="assets/shots/06-tracks-1600.png" width="1600" height="1000" alt="The audio and subtitle track lists in Host controls, with an added external subtitle file selected." loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption><b>Fig. 5</b> The tracks list, with an external subtitle the host added.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature flip" aria-labelledby="f-source">
+            <div class="feature-text">
+              <h3 id="f-source">Change the video, keep the room</h3>
+              <p><strong>Change source…</strong> loads another local file or torrent in the same room. Nobody has to rejoin, and the chat stays. Hosts, co-hosts and members with the <em>Change source</em> permission can do it.</p>
+            </div>
+            <figure class="shot">
+              <div class="frame">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/05-change-source-800.avif 800w, assets/shots/05-change-source-1600.avif 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/05-change-source-800.webp 800w, assets/shots/05-change-source-1600.webp 1600w" sizes="(min-width: 60rem) 45vw, 100vw">
+                  <img src="assets/shots/05-change-source-1600.png" width="1600" height="1000" alt="The Change source dialog with two choices: Local file and Torrent magnet." loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption><b>Fig. 6</b> Change source: a local file or a torrent.</figcaption>
+            </figure>
+          </article>
+
+          <div class="spec-list">
+            <div class="spec">
+              <h3>Your own file, in almost any format</h3>
+              <p>The player is libmpv, with FFmpeg and libass inside. <strong>MKV plays as it is</strong>, with its own tracks and fonts. No conversion, and no codecs to install.</p>
+              <ul class="formats">
+                <li>MKV</li><li>MP4</li><li>WebM</li><li>AVI</li><li>MOV</li><li>M4V</li><li>TS</li><li>M2TS</li><li>WMV</li><li>FLV</li><li>OGV</li><li>MPG</li>
+              </ul>
+            </div>
+            <div class="spec">
+              <h3>Torrents that stream, then stop</h3>
+              <p>Paste a magnet link or drop a <code>.torrent</code>, and pick the file. Each person downloads their own copy, starting with the part the room is playing. Members download nothing until they choose <strong>Download and play</strong>.</p>
+              <p>At 100%, SyncWatch disconnects from every peer, tells the trackers it stopped, and shuts its torrent engine down. It never seeds afterwards. Then it says: <strong>“Downloading and sharing have stopped. No further traffic.”</strong></p>
+            </div>
+            <div class="spec">
+              <h3>Co-hosts</h3>
+              <p><strong>Make host</strong> in a member's menu gives them the host's powers: tracks, files, permissions, kick, ban, lock and changing the video. They cannot act on other hosts, make new hosts or close the room. The main host checks every co-host action.</p>
+            </div>
+            <div class="spec">
+              <h3>“Choose my file”</h3>
+              <p>When the host opens a local file, everyone else is shown its name, size and length and picks their own copy, or drops it on the window. SyncWatch checks it. A copy that is not identical can still be watched: playback stays in sync, but scenes may not line up.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="rail"><span>02</span>How it works</p>
+        <div>
+          <div class="section-head">
+            <h2 id="how-title">Three steps, one of them only once</h2>
+            <p>There is no SyncWatch server to sign up to. Each of you brings a relay account, and you join with a copy-and-paste invite.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <div>
+                <h3>Set up your own free Metered account, once</h3>
+                <p>Home routers and firewalls block direct links, so SyncWatch needs relay (TURN/STUN) servers. They come from your own free account at <a href="https://www.metered.ca">metered.ca</a>. Each person in the room needs one.</p>
+                <ol>
+                  <li>Create an account and an app there.</li>
+                  <li>Open <strong>TURN Server</strong>, then <strong>Show API Key</strong> under TURN Credentials.</li>
+                  <li>Paste the app name and key into SyncWatch and press <strong>Test connection</strong>.</li>
+                </ol>
+                <p>Your video never goes through it.</p>
+              </div>
+              <figure class="shot">
+                <div class="frame">
+                  <picture>
+                    <source type="image/avif" srcset="assets/shots/08-connection-800.avif 800w, assets/shots/08-connection-1600.avif 1600w" sizes="(min-width: 60rem) 40vw, 100vw">
+                    <source type="image/webp" srcset="assets/shots/08-connection-800.webp 800w, assets/shots/08-connection-1600.webp 1600w" sizes="(min-width: 60rem) 40vw, 100vw">
+                    <img src="assets/shots/08-connection-1600.png" width="1600" height="1000" alt="The Set up your connection screen after Test connection passed; the app name and key are hidden." loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption><b>Fig. 7</b> Connection setup after a passing test. Key and app name hidden.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div>
+                <h3>Create a room and send the invite</h3>
+                <p>Click <strong>Create room</strong>. Under Members, click <strong>Invite a member</strong>, then <strong>Copy</strong>, and send it to one person by any chat app. They paste it into <strong>Join room</strong> and send you their reply.</p>
+                <p>Paste the reply, and you both see four words. Read them to each other, and click <strong>Admit</strong> only if all four match. Each invite works once, for 10 minutes.</p>
+              </div>
+              <figure class="shot">
+                <div class="frame">
+                  <picture>
+                    <source type="image/avif" srcset="assets/shots/07-invite-words-800.avif 800w, assets/shots/07-invite-words-1600.avif 1600w" sizes="(min-width: 60rem) 40vw, 100vw">
+                    <source type="image/webp" srcset="assets/shots/07-invite-words-800.webp 800w, assets/shots/07-invite-words-1600.webp 1600w" sizes="(min-width: 60rem) 40vw, 100vw">
+                    <img src="assets/shots/07-invite-words-1600.png" width="1600" height="1000" alt="The host's invite card: Salma wants to join, with the four words to compare and the Admit and Refuse buttons." loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption><b>Fig. 8</b> Comparing the four words before Admit. The data is from a throwaway room.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div>
+                <h3>Everyone opens their own copy and presses play</h3>
+                <p>The host opens a file or a torrent. Everyone else gets <strong>Choose my file</strong> and picks their copy, or agrees to download the torrent. When the host presses play, the room starts together.</p>
+              </div>
+              <div class="detail dialog-quote no-shot" role="group" aria-label="What members see, word for word">
+                <p class="q-title">Choose your copy of the video</p>
+                <p class="q-body">Everyone plays their own file; the host never sends the video.</p>
+                <p class="q-actions"><span>Later</span><span class="primary">Choose my file</span></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <p class="rail"><span>03</span>Privacy and how it's built</p>
+        <div>
+          <div class="section-head">
+            <h2 id="privacy-title">Peer to peer, with the trade-offs spelled out</h2>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>No SyncWatch server</dt>
+              <dd>The people in a room connect to each other directly, or through each person’s own relay account. Nothing in between is run by SyncWatch.</dd>
+            </div>
+            <div>
+              <dt>The video is never sent</dt>
+              <dd>The room’s links carry playback commands, chat, torrent file lists and the subtitle or audio files the host adds. Each person plays their own copy.</dd>
+            </div>
+            <div>
+              <dt>The host can read the chat</dt>
+              <dd>Messages are encrypted between each person and the host, and the host passes them on. Chat is never written to disk.</dd>
+            </div>
+            <div>
+              <dt>Direct links show your IP address</dt>
+              <dd>People you connect to directly can see it. Turn on <strong>Always use relay (hide my IP address)</strong> in Settings, Network, and they see the relay's address instead. That uses more of your relay quota.</dd>
+            </div>
+            <div>
+              <dt>Invites hold your connection addresses</dt>
+              <dd>So send each one only to the person you invite. They never contain your Metered key.</dd>
+            </div>
+            <div>
+              <dt>Torrent swarms see your IP address</dt>
+              <dd>Whatever the relay setting is. Other DHT nodes may keep your address listed for about 30 minutes after a download ends, though nothing can connect by then.</dd>
+            </div>
+            <div>
+              <dt>No telemetry</dt>
+              <dd>SyncWatch connects only to your relay servers, Metered while you set it up, GitHub for updates (you can turn that off), the people in your room, and for torrents, the swarm.</dd>
+            </div>
+            <div>
+              <dt>Signed updates</dt>
+              <dd>At start-up SyncWatch asks GitHub for a newer version, never during a room. An update must be signed with the maintainer's key and be newer than yours, or it is refused.</dd>
+            </div>
+          </dl>
+          <div class="built-with">
+            <h3>Built with</h3>
+            <ul>
+              <li><strong>Rust and Tauri 2</strong> for the app, with a React interface</li>
+              <li><strong>libmpv</strong> (mpv, FFmpeg, libass) as the player</li>
+              <li><strong>WebRTC</strong> through Microsoft WebView2 for the links</li>
+              <li><strong>SPAKE2 and ed25519</strong> behind the invite and the four words</li>
+              <li><strong>librqbit</strong> for torrents</li>
+              <li><strong>A per-user MSI</strong>: no administrator rights</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <p class="rail"><span>04</span>Screenshots</p>
+        <div>
+          <div class="section-head">
+            <h2 id="shots-title">Screenshots from real rooms</h2>
+            <p>Three copies of SyncWatch 0.1.0 on one PC, each window its own person. Window captures only; the relay key is masked, nothing else is edited.</p>
+          </div>
+          <div class="gallery">
+            <figure class="shot wide">
+              <a class="full frame" href="assets/shots/01-room-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/01-room-800.avif 800w, assets/shots/01-room-1600.avif 1600w" sizes="(min-width: 88rem) 66rem, 100vw">
+                  <source type="image/webp" srcset="assets/shots/01-room-800.webp 800w, assets/shots/01-room-1600.webp 1600w" sizes="(min-width: 88rem) 66rem, 100vw">
+                  <img src="assets/shots/01-room-1600.png" width="1600" height="1000" alt="The full room while the film plays." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 1</b> The room: chat, video, members and Host controls.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a class="full frame" href="assets/shots/02-chat-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/02-chat-800.avif 800w, assets/shots/02-chat-1600.avif 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/02-chat-800.webp 800w, assets/shots/02-chat-1600.webp 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <img src="assets/shots/02-chat-1600.png" width="1600" height="1000" alt="Chat with timestamps." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 2</b> Chat with timestamps.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a class="full frame" href="assets/shots/03-member-menu-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/03-member-menu-800.avif 800w, assets/shots/03-member-menu-1600.avif 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/03-member-menu-800.webp 800w, assets/shots/03-member-menu-1600.webp 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <img src="assets/shots/03-member-menu-1600.png" width="1600" height="1000" alt="The member menu with Make host." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 3</b> The member menu.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a class="full frame" href="assets/shots/04-handover-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/04-handover-800.avif 800w, assets/shots/04-handover-1600.avif 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/04-handover-800.webp 800w, assets/shots/04-handover-1600.webp 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <img src="assets/shots/04-handover-1600.png" width="1600" height="1000" alt="The hand-over dialog." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 4</b> Hand-over on close.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a class="full frame" href="assets/shots/06-tracks-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/06-tracks-800.avif 800w, assets/shots/06-tracks-1600.avif 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/06-tracks-800.webp 800w, assets/shots/06-tracks-1600.webp 1600w" sizes="(min-width: 52rem) 33vw, 100vw">
+                  <img src="assets/shots/06-tracks-1600.png" width="1600" height="1000" alt="Audio and subtitle tracks with an external subtitle." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 5</b> Shared tracks.</figcaption>
+            </figure>
+            <figure class="shot third">
+              <a class="full frame" href="assets/shots/05-change-source-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/05-change-source-800.avif 800w, assets/shots/05-change-source-1600.avif 1600w" sizes="(min-width: 52rem) 22vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/05-change-source-800.webp 800w, assets/shots/05-change-source-1600.webp 1600w" sizes="(min-width: 52rem) 22vw, 100vw">
+                  <img src="assets/shots/05-change-source-1600.png" width="1600" height="1000" alt="The Change source dialog." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 6</b> Change source.</figcaption>
+            </figure>
+            <figure class="shot third">
+              <a class="full frame" href="assets/shots/08-connection-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/08-connection-800.avif 800w, assets/shots/08-connection-1600.avif 1600w" sizes="(min-width: 52rem) 22vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/08-connection-800.webp 800w, assets/shots/08-connection-1600.webp 1600w" sizes="(min-width: 52rem) 22vw, 100vw">
+                  <img src="assets/shots/08-connection-1600.png" width="1600" height="1000" alt="Connection setup with the test passing." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 7</b> Connection setup.</figcaption>
+            </figure>
+            <figure class="shot third">
+              <a class="full frame" href="assets/shots/07-invite-words-1600.png">
+                <picture>
+                  <source type="image/avif" srcset="assets/shots/07-invite-words-800.avif 800w, assets/shots/07-invite-words-1600.avif 1600w" sizes="(min-width: 52rem) 22vw, 100vw">
+                  <source type="image/webp" srcset="assets/shots/07-invite-words-800.webp 800w, assets/shots/07-invite-words-1600.webp 1600w" sizes="(min-width: 52rem) 22vw, 100vw">
+                  <img src="assets/shots/07-invite-words-1600.png" width="1600" height="1000" alt="The invite with the four words." loading="lazy" decoding="async">
+                </picture>
+              </a>
+              <figcaption><b>Fig. 8</b> The four words.</figcaption>
+            </figure>
+          </div>
+          <p class="credit" id="film-credit">The names, chat and invite data in these screenshots are made up for the captures.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Known limitations -->
+    <section class="section" id="limitations" aria-labelledby="limits-title">
+      <div class="wrap">
+        <p class="rail"><span>05</span>Known limitations</p>
+        <div>
+          <div class="section-head">
+            <h2 id="limits-title">What 0.1.0 does not do yet</h2>
+            <p>From the release notes, unedited in substance.</p>
+          </div>
+          <ul class="plain-list">
+            <li><strong>The installer is not code-signed.</strong> Hence the SmartScreen warning, and a wait of up to about 2 minutes before the first page appears.</li>
+            <li><strong>When the host crashes, the next host takes over after about 8 seconds.</strong></li>
+            <li><strong>Not yet tested between two real PCs on different networks.</strong> All room tests so far ran on one PC.</li>
+            <li><strong>The installer's folder page and a relay-only room</strong> were tested only by automated checks, not yet by hand.</li>
+            <li><strong>Windows 10 is untested.</strong></li>
+            <li><strong>Members behind strict networks may need a new invite</strong> if the first one does not connect. Turning on Always use relay can help.</li>
+            <li><strong>Room size:</strong> tested with up to 3 real windows; up to 16 people only in simulation.</li>
+            <li><strong>Everyone in a room needs the same SyncWatch version.</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <p class="rail"><span>06</span>Questions</p>
+        <div>
+          <div class="section-head">
+            <h2 id="faq-title">Questions people ask</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Is it free?</summary>
+              <div><p>Yes. SyncWatch is free software under the GPL-3.0, and the source is on GitHub. You need no account with us. The relay comes from your own free Metered account; check your plan's quota on Metered's site.</p></div>
+            </details>
+            <details>
+              <summary>Do my friends need the same file?</summary>
+              <div><p>Each person needs their own copy of the same video. SyncWatch checks it. If yours is not exactly the same, you can still watch: playback stays in sync, but scenes may not line up. With a torrent, everyone downloads the same file.</p></div>
+            </details>
+            <details>
+              <summary>Why do I need a Metered account?</summary>
+              <div><p>SyncWatch has no server of its own. Most home networks need a relay (TURN) to connect two computers, and Metered provides one with a free account. Each person in the room sets up their own once. Only the connection goes through it; your video never does.</p></div>
+            </details>
+            <details>
+              <summary>Why does Windows warn me about the installer?</summary>
+              <div><p>The installer is not code-signed yet, so SmartScreen says “Windows protected your PC”. Click <strong>More info</strong>, check that the app is SyncWatch, then <strong>Run anyway</strong>. The first page can take about 2 minutes to appear while Windows checks the file; don't start it twice. To be sure you have the right file, compare its SHA-256 with the one <a href="#download">below</a>.</p></div>
+            </details>
+            <details>
+              <summary>Does it work on Mac or Linux?</summary>
+              <div><p>No. 0.1.0 is for Windows 11, 64-bit (x64). Windows 10 is untested.</p></div>
+            </details>
+            <details>
+              <summary>Is my video uploaded anywhere?</summary>
+              <div><p>No. Everyone plays their own copy, and the video is never sent to anyone. Only playback commands, chat, torrent file lists and any subtitle or audio file the host adds go over the room’s links. Torrents are different: while one downloads, you also share it with its swarm, and all of that stops at 100%.</p></div>
+            </details>
+            <details>
+              <summary>How many people can watch together?</summary>
+              <div><p>Up to 16, host included; the host picks 2, 4, 8, 12 or 16. We have tested 3 real windows, and 16 people only in simulation.</p></div>
+            </details>
+            <details>
+              <summary>How do updates work?</summary>
+              <div><p>When SyncWatch starts, it asks GitHub whether there is a newer version and offers it. You choose <strong>Update now</strong>, <strong>Later</strong> or <strong>Skip this version</strong>. Updates install into the same folder and keep your settings. You can turn the check off in Settings, About.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <p class="rail"><span>07</span>Download</p>
+        <div>
+          <div class="section-head">
+            <h2 id="download-title">SyncWatch 0.1.0</h2>
+            <p>Released 14 December 2026. Windows 11, 64-bit. Installs for your Windows user only and never asks for administrator rights.</p>
+          </div>
+          <div class="download-grid">
+            <div class="file-card">
+              <a class="btn" href="https://github.com/ramdn99/syncwatch/releases/download/v0.1.0/SyncWatch-0.1.0-x64.msi">
+                <span class="pulse" aria-hidden="true">
+                  <svg viewBox="0 0 1080 1080"><g fill="none" stroke="#141414"><circle cx="540" cy="540" r="450" stroke-width="80"/><circle cx="540" cy="540" r="320" stroke-width="60"/></g><circle cx="540" cy="540" r="190" fill="#141414"/></svg>
+                </span>
+                <span>Download the MSI<small>SyncWatch-0.1.0-x64.msi</small></span>
+              </a>
+              <dl>
+                <dt>Size</dt><dd>59.0 MB (61,915,136 bytes)</dd>
+                <dt>Needs</dt><dd>Windows 11 x64, WebView2 (built into Windows 11), your own free Metered account</dd>
+                <dt>SHA-256</dt>
+                <dd>
+                  <span class="hash" id="msi-sha">b6b0468c642404c38acc6ea7a47fcf8007025414f4cb1daff1868b0f7d0d40d2</span><br>
+                  <button class="copy" type="button" data-copy="msi-sha">Copy SHA-256</button><span class="copy-status" role="status" aria-live="polite"></span>
+                </dd>
+              </dl>
+              <p class="note"><a href="https://github.com/ramdn99/syncwatch/releases/tag/v0.1.0">Release notes</a> · <a href="https://github.com/ramdn99/syncwatch/releases">All releases</a> · <a href="https://github.com/ramdn99/syncwatch/blob/main/docs/user-guide.md">User guide</a></p>
+            </div>
+            <div>
+              <h3>Installing</h3>
+              <ol class="install-steps">
+                <li>Run the MSI. If <strong>Windows SmartScreen</strong> says “Windows protected your PC”, click <strong>More info</strong>, check that the app is SyncWatch, then click <strong>Run anyway</strong>. This happens because the installer is not code-signed.</li>
+                <li><strong>Wait.</strong> The first page can take about 2 minutes to appear while Windows checks the unsigned installer. Don't start it a second time.</li>
+                <li>Keep the default folder or pick another. SyncWatch goes into a <strong>SyncWatch</strong> folder inside it. Folders that need administrator rights, such as Program Files, are refused.</li>
+                <li>Start SyncWatch and set up your Metered account when it asks.</li>
+              </ol>
+              <p>To check the download, run this in PowerShell and compare the result with the SHA-256 on the left:</p>
+              <pre><code>Get-FileHash $HOME\Downloads\SyncWatch-0.1.0-x64.msi -Algorithm SHA256</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donate band -->
+    <section class="section donate-band" aria-labelledby="donate-title">
+      <div class="wrap">
+        <p class="rail"><span>08</span>Donate</p>
+        <div>
+          <h2 id="donate-title">Keep SyncWatch free</h2>
+          <p>SyncWatch is built in spare time. If it made a film night better, you can support it through InstaPay or Vodafone Cash.</p>
+        </div>
+        <a class="btn-outline" href="donate.html">How to donate</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="SyncWatch, home">
+        <img src="assets/icon.svg" alt="" width="26" height="26" loading="lazy">
+        SyncWatch
+      </a>
+      <div>
+        <p>© 2026 Mohamed Ramadan (@ramdn99). SyncWatch is free software under the <a href="https://github.com/ramdn99/syncwatch/blob/main/LICENSE">GNU GPL v3.0</a>.</p>
+        <p>This site makes no requests to other servers and sets no cookies. Fonts: <a href="assets/licences/SpaceGrotesk-OFL.txt">Space Grotesk</a> and <a href="assets/licences/Inter-OFL.txt">Inter</a>, both SIL OFL 1.1.</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/ramdn99/syncwatch">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ramdn99/">LinkedIn</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
