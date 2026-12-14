@@ -1,0 +1,87 @@
+#Requires -Version 7.0
+<#
+.SYNOPSIS
+  Turns the raw window captures in screenshots/raw into the optimised images the site uses.
+
+.DESCRIPTION
+  For each of the eight figures it reads screenshots/raw/<name>.png (1600x1000 window
+  captures from scripts/capture.ps1) and writes, into assets/shots:
+    <name>-1600.avif / .webp / .png   (full size)
+    <name>-800.avif  / .webp / .png   (half size, for narrow screens)
+  All metadata is stripped (no capture time, no software tag, no colour-profile text).
+
+  A figure with no raw capture gets a plain placeholder only when -Placeholders is given,
+  so the page never points at a missing file. Real captures always win.
+
+  Needs ImageMagick 7 (magick) with AVIF and WebP support.
+
+.EXAMPLE
+  pwsh -NoProfile -File scripts/build-images.ps1
+.EXAMPLE
+  pwsh -NoProfile -File scripts/build-images.ps1 -Placeholders
+#>
+[CmdletBinding()]
+param(
+    [string]$RawDir = (Join-Path $PSScriptRoot '..\screenshots\raw'),
+    [string]$OutDir = (Join-Path $PSScriptRoot '..\assets\shots'),
+    [switch]$Placeholders
+)
+$ErrorActionPreference = 'Stop'
+
+# The figures, in page order. The names are the contract between capture.ps1, this script and
+# the HTML: change all three together.
+$Figures = [ordered]@{
+    '01-room'          = 'The room while the film plays'
+    '02-chat'          = 'Chat with clickable timestamps'
+    '03-member-menu'   = 'The member menu: Make host, permissions, kick and ban'
+    '04-handover'      = 'Closing SyncWatch while hosting'
+    '05-change-source' = 'Change source: local file or torrent magnet'
+    '06-tracks'        = 'Shared audio and subtitle tracks, with an added subtitle file'
+    '07-invite-words'  = 'The invite and the four words to compare'
+    '08-connection'    = 'Connection setup with the test passing'
+}
+
+if (-not (Get-Command magick -ErrorAction SilentlyContinue)) { throw 'ImageMagick 7 (magick) is not on PATH.' }
+New-Item -ItemType Directory -Force $OutDir | Out-Null
+$font = 'C:/Windows/Fonts/segoeui.ttf'   # placeholders only; the real figures carry no added text
+
+$n = 0
+foreach ($name in $Figures.Keys) {
+    $n++
+    $raw = Join-Path $RawDir "$name.png"
+    $src = $null
+    if (Test-Path $raw) {
+        $src = $raw
+    } elseif ($Placeholders) {
+        $src = Join-Path ([IO.Path]::GetTempPath()) "sw-site-placeholder-$name.png"
+        $title = "Fig. $n  $($Figures[$name])"
+        $args0 = @('-size', '1600x1000', 'xc:#141417',
+            '-fill', 'none', '-stroke', '#2A2A31', '-strokewidth', '2', '-draw', 'rectangle 1,1 1598,998',
+            '-stroke', '#E8A33D', '-strokewidth', '6', '-draw', 'circle 800,430 800,382',
+            '-strokewidth', '4', '-draw', 'circle 800,430 800,397',
+            '-fill', '#E8A33D', '-stroke', 'none', '-draw', 'circle 800,430 800,409',
+            '-fill', '#9A9AA5', '-gravity', 'north', '-pointsize', '30')
+        if (Test-Path $font) { $args0 += @('-font', $font) }
+        $args0 += @('-annotate', '+0+540', $title,
+            '-fill', '#6E6E7A', '-pointsize', '24', '-annotate', '+0+600', 'Screenshot pending: scripts/capture.ps1',
+            $src)
+        & magick @args0
+        if ($LASTEXITCODE) { throw "placeholder $name failed" }
+    } else {
+        Write-Host "skip  $name (no raw capture; use -Placeholders for a stand-in)"
+        continue
+    }
+
+    foreach ($w in 1600, 800) {
+        $h = [int]($w * 1000 / 1600)
+        $base = Join-Path $OutDir "$name-$w"
+        $resize = @($src, '-strip', '-resize', "${w}x${h}^", '-gravity', 'center', '-extent', "${w}x${h}", '-colorspace', 'sRGB')
+        & magick @resize -define png:compression-level=9 -define png:exclude-chunks=all "$base.png"
+        & magick @resize -quality 82 -define webp:method=6 "$base.webp"
+        & magick @resize -quality 55 -define heic:speed=2 "$base.avif"
+        if ($LASTEXITCODE) { throw "encoding $name failed" }
+    }
+    $kb = [math]::Round((Get-Item (Join-Path $OutDir "$name-1600.avif")).Length / 1KB)
+    Write-Host ("done  {0,-18} {1} ({2} KB avif at 1600)" -f $name, $(if ($src -eq $raw) { 'from capture' } else { 'placeholder' }), $kb)
+    if ($src -ne $raw) { Remove-Item $src -Force }
+}
