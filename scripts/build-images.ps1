@@ -4,7 +4,7 @@
   Turns the raw window captures in screenshots/raw into the optimised images the site uses.
 
 .DESCRIPTION
-  For each of the eight figures it reads screenshots/raw/<name>.png (1600x1000 window
+  For each of the eight figures it reads screenshots/raw/<name>.png (window
   captures from scripts/capture.ps1) and writes, into assets/shots:
     <name>-1600.avif / .webp / .png   (full size)
     <name>-800.avif  / .webp / .png   (half size, for narrow screens)
@@ -55,8 +55,8 @@ foreach ($name in $Figures.Keys) {
     } elseif ($Placeholders) {
         $src = Join-Path ([IO.Path]::GetTempPath()) "sw-site-placeholder-$name.png"
         $title = "Fig. $n  $($Figures[$name])"
-        $args0 = @('-size', '1600x1000', 'xc:#141417',
-            '-fill', 'none', '-stroke', '#2A2A31', '-strokewidth', '2', '-draw', 'rectangle 1,1 1598,998',
+        $args0 = @('-size', '1600x1037', 'xc:#141417',
+            '-fill', 'none', '-stroke', '#2A2A31', '-strokewidth', '2', '-draw', 'rectangle 1,1 1598,1035',
             '-stroke', '#E8A33D', '-strokewidth', '6', '-draw', 'circle 800,430 800,382',
             '-strokewidth', '4', '-draw', 'circle 800,430 800,397',
             '-fill', '#E8A33D', '-stroke', 'none', '-draw', 'circle 800,430 800,409',
@@ -73,9 +73,10 @@ foreach ($name in $Figures.Keys) {
     }
 
     foreach ($w in 1600, 800) {
-        $h = [int]($w * 1000 / 1600)
         $base = Join-Path $OutDir "$name-$w"
-        $resize = @($src, '-strip', '-resize', "${w}x${h}^", '-gravity', 'center', '-extent', "${w}x${h}", '-colorspace', 'sRGB')
+        # Window captures include the invisible, pure-black resize border: trim it and keep the
+        # window's own proportions (1600x1037: a 1600x1000 client area plus the title bar).
+        $resize = @($src, '-strip', '-bordercolor', 'black', '-border', '1', '-trim', '+repage', '-resize', "${w}x", '-colorspace', 'sRGB')
         & magick @resize -define png:compression-level=9 -define png:exclude-chunks=all "$base.png"
         & magick @resize -quality 82 -define webp:method=6 "$base.webp"
         & magick @resize -quality 55 -define heic:speed=2 "$base.avif"

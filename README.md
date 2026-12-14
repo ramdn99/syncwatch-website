@@ -43,29 +43,41 @@ build command, output directory `.` (the root). No `vercel.json` is needed. Verc
 ## Screenshots
 
 The eight figures come from three copies of the app on one PC: Karim hosts, Mona is a co-host,
-Salma is a member. The video must be a Blender Foundation open film (CC BY), never anything
-else, and it is credited in `index.html` (`#film-credit`).
+Salma is a member. The video is never named, credited or linked on the site:
+- capture from a copy with a neutral name (for example `episode-01.mkv`), kept outside this
+  repo, so no title shows in the window, the media name or the chat;
+- pick ordinary scenes, with no credits, title cards, logos or watermarks, and no subtitle on
+  screen;
+- check the track titles and chapter names first, for example with ffprobe.
 
-1. Capture, in an agreed time for mouse and keyboard input (it prints each step and waits):
+1. Capture (about a minute; it launches windows, so run it at an agreed time):
 
    ```
-   pwsh -NoProfile -File scripts/capture.ps1 -Film <path to the Blender film> -Build
+   pwsh -NoProfile -File scripts/capture.ps1 -Video <neutral copy> -Subtitle <an .srt for it> -Build
    ```
 
-   It uses the app repo's `scripts/dev/release-pair.ps1` (default `D:\dev\syncwatch`), captures
-   only the SyncWatch windows by handle, and stops and deletes every instance at the end.
+   - It uses the app repo's `scripts/dev/release-pair.ps1` (default `D:\dev\syncwatch`) for three
+     portable test builds.
+   - It drives them through each window's WebView2 DevTools port (`scripts/cdp.mjs`): no mouse,
+     no keyboard, no file dialogs.
+   - It captures only the SyncWatch windows by handle.
+   - It stops and deletes every instance at the end.
+   - Shot 8 runs one real connection test, which uses the Metered setup that release-pair copies
+     in. The app shows the key as dots and no app name.
 2. Check every raw image by eye: no real names, IP addresses, invite or reply text, Metered app
-   name, keys, or file paths.
+   name, keys, file paths, or anything that names the video.
 3. Build the site images:
 
    ```
    pwsh -NoProfile -File scripts/build-images.ps1
    ```
 
-   Metadata is stripped. Missing captures are skipped. `-Placeholders` writes plain stand-ins
-   for missing figures, so the page never points at a missing file.
+   - The invisible window border is trimmed, so each figure is 1600x1037.
+   - Metadata is stripped.
+   - Missing captures are skipped; `-Placeholders` writes plain stand-ins for them.
 
-Until the first capture run, `assets/shots` holds those placeholders.
+Only the eight figures go into the repo: never the video, frame dumps or raw captures
+(`screenshots/raw` is git-ignored).
 
 ## Before every commit and push
 
