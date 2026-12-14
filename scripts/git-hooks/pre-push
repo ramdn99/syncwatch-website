@@ -1,0 +1,3 @@
+#!/bin/sh
+# SyncWatch website: full secret scan (tree and history) before every push.
+exec pwsh -NoProfile -File "$(git rev-parse --show-toplevel)/scripts/secret-scan.ps1" -Mode All

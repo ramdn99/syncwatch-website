@@ -1,0 +1,5 @@
+screenshots/raw/
+node_modules/
+.lighthouse/
+*.log
+.env*
