@@ -74,6 +74,9 @@ Salma is a member. The video is never named, credited or linked on the site:
 
    - The invisible window border is trimmed, so each figure is 1600x1037.
    - Metadata is stripped.
+   - It also cuts six 1:1 details (`z-*.avif/webp/png`) for the feature callouts. Their regions
+     are in the script, and the callout positions in `css/site.css` (`.zoom--<name>`): change
+     both together.
    - Missing captures are skipped; `-Placeholders` writes plain stand-ins for them.
 
 Only the eight figures go into the repo: never the video, frame dumps or raw captures
